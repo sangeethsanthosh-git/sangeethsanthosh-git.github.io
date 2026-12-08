@@ -272,6 +272,67 @@ export const projects: ProjectItem[] = [
     live: "https://gistify-c.vercel.app/",
     status: "completed",
   },
+  {
+    title: "Portfolio Website",
+    description:
+      "Personal developer portfolio built with Next.js, TypeScript, Tailwind CSS, and interactive showcases.",
+    backdropDesktop: "/images/portfolio.webp",
+    backdropMobile: "/images/portfolio-mb.webp",
+    preview: "/images/portfolio.webp",
+    github: "https://github.com/sangeethsanthosh-git/sangeethsanthosh-git.github.io",
+    live: "https://sangeethsanthosh-git.github.io/",
+    status: "completed",
+  },
+  {
+    title: "Finley Keycoders",
+    description:
+      "Smart group expense splitter and shared ledger web app built with JavaScript for clean settlement tracking.",
+    backdropDesktop: "/images/finley-keycoders.webp",
+    preview: "/images/finley-keycoders.webp",
+    github: "https://github.com/sangeethsanthosh-git/FINLEY-KEYCODERS",
+    live: "https://github.com/sangeethsanthosh-git/FINLEY-KEYCODERS",
+    status: "completed",
+  },
+  {
+    title: "AeroSense Mactrons",
+    description:
+      "Sensor telemetry exploration and predictive modeling workflows built in Python and Jupyter Notebook.",
+    backdropDesktop: "/images/service2.webp",
+    preview: "/images/service2.webp",
+    github: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
+    live: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
+    status: "completed",
+  },
+  {
+    title: "ICT Analytics",
+    description:
+      "Exploratory data analysis and machine learning experiments packaged as interactive Jupyter Notebooks.",
+    backdropDesktop: "/images/service1.webp",
+    preview: "/images/service1.webp",
+    github: "https://github.com/sangeethsanthosh-git/ICT",
+    live: "https://github.com/sangeethsanthosh-git/ICT",
+    status: "completed",
+  },
+  {
+    title: "GitHub Profile README",
+    description:
+      "Custom GitHub profile showcase highlighting tech stack, featured repositories, and developer metrics.",
+    backdropDesktop: "/images/profile-readme.webp",
+    preview: "/images/profile-readme.webp",
+    github: "https://github.com/sangeethsanthosh-git/sangeethsanthosh-git",
+    live: "https://github.com/sangeethsanthosh-git/sangeethsanthosh-git",
+    status: "completed",
+  },
+  {
+    title: "Demo Sandbox",
+    description:
+      "Experimental GitHub repository for testing workflows, prototypes, and quick web concepts.",
+    backdropDesktop: "/images/service4.webp",
+    preview: "/images/service4.webp",
+    github: "https://github.com/sangeethsanthosh-git/demo",
+    live: "https://github.com/sangeethsanthosh-git/demo",
+    status: "completed",
+  },
 ];
 
 export const services: ServiceItem[] = [

@@ -1,148 +1,272 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { navigation } from "@/data/portfolio";
+import { usePathname } from "next/navigation";
+import { ChevronDown } from "lucide-react";
+import { ArrowCircle } from "./ArrowCircle";
+import { navigation, services } from "@/data/portfolio";
 
-const colorMap: Record<string, string> = {
-  about: "text-[#225424]",
-  education: "text-[#f9f5ed]",
-  skills: "text-[#f9f5ed]",
-  project: "text-[#225424]",
-  services: "text-[#f9f5ed]",
-  experience: "text-[#225424]",
-  work: "text-[#f9f5ed]",
-  contact: "text-[#f9f5ed]",
-};
+const servicePreviews = [
+  "/images/service2.webp",
+  "/images/service1.webp",
+  "/images/portfolio.webp",
+  "/images/service3.webp",
+  "/images/service4.webp",
+];
+
+function getHref(id: string) {
+  if (id === "work") return "/works";
+  if (id === "about") return "/about";
+  if (id === "contact") return "/contact";
+  return `/#${id}`;
+}
 
 export default function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<(typeof navigation)[number]["id"]>("about");
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [activeId, setActiveId] = useState<string>("about");
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const ddRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isHome) return;
     let frame: number | undefined;
-    const updateActiveSection = () => {
+    const updateActive = () => {
       frame = undefined;
-      const marker = window.scrollY + 140;
-      const currentSection = [...navigation].reverse().find(({ id }) => {
-        const section = document.getElementById(id);
-
-        if (!section) {
-          return false;
-        }
-
-        return section.offsetTop <= marker;
-      });
-
-      if (currentSection) {
-        setActiveSection(currentSection.id);
+      if (window.scrollY < 120) {
+        setActiveId("");
+        return;
       }
+      const marker = window.scrollY + 180;
+      const current = [...navigation].reverse().find(({ id }) => {
+        const el = document.getElementById(id);
+        return el ? el.offsetTop <= marker : false;
+      });
+      if (current) setActiveId(current.id);
     };
-
-    const scheduleUpdate = () => {
-      if (frame === undefined) frame = requestAnimationFrame(updateActiveSection);
+    const onScroll = () => {
+      if (frame === undefined) frame = requestAnimationFrame(updateActive);
     };
-
-    updateActiveSection();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       if (frame !== undefined) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isHome]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (ddRef.current && !ddRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
     };
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
-  const activeColor = colorMap[activeSection] ?? "text-[#225424]";
-
   return (
-    <header className="fixed left-1/2 top-3 z-50 flex w-[calc(100%-1rem)] max-w-6xl -translate-x-1/2 items-center justify-between rounded-2xl border border-[#eadbb7]/70 bg-[#faecd2]/78 px-4 py-3 shadow-[0_16px_38px_rgba(27,24,18,0.16)] backdrop-blur-md sm:top-4 sm:w-[92%] sm:px-5 sm:py-4">
-      <a href="#top" className={`text-lg font-semibold transition-colors duration-300 sm:text-xl ${activeColor}`}>
-        S.S
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-full focus:bg-[#0e0e0e] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-2 focus:outline-[#ff4d1f]"
+      >
+        Skip to content
       </a>
 
-      <nav className="hidden items-center gap-5 text-sm lg:flex xl:gap-6">
-        {navigation.map(({ id, label }) => (
+      <header className="ash-hd" aria-label="Site header">
+        <div className="mx-auto w-full max-w-[1760px] px-[clamp(16px,2.2vw,32px)] flex items-center justify-between gap-4">
           <Link
-            key={id}
-            href={`#${id}`}
-            className={`transition-colors duration-300 ${
-              activeSection === id ? `${colorMap[id]} font-semibold` : "text-[#225424] hover:text-[#173d1a]"
-            }`}
+            href="/"
+            className="inline-flex items-center gap-2 font-semibold text-[15px] tracking-[-0.03em] h-[44px] px-4 rounded-full bg-[#faecd2c2] text-[#165036] border border-[#16503624] backdrop-blur-[16px] transition-colors duration-200 hover:bg-[#faecd2]"
           >
-            {label}
+            <span>Sangeeth</span>
           </Link>
-        ))}
 
-        <Link
-          href="/pdf/Sangeeth_Santhosh_SA_Resume.pdf"
-          download
-          className="rounded-full border border-[#225424]/20 px-4 py-2 font-medium text-[#225424] transition-transform duration-200 hover:scale-[1.02] xl:px-5"
-        >
-          Resume
-        </Link>
-      </nav>
+          <nav className="hidden lg:flex" aria-label="Primary">
+            <ul className="ash-hd-nav">
+              {navigation.map(({ id, label }) => {
+                if (id === "services") {
+                  return (
+                    <li key={id}>
+                      <div
+                        ref={ddRef}
+                        className={`dd ${servicesOpen ? "open" : ""}`}
+                        onMouseEnter={() => setServicesOpen(true)}
+                        onMouseLeave={() => setServicesOpen(false)}
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={servicesOpen}
+                          aria-controls="dd-services"
+                          onClick={() => setServicesOpen((prev) => !prev)}
+                        >
+                          <span>{label}</span>
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                              servicesOpen ? "rotate-180" : ""
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </button>
 
-      <button
-        type="button"
-        className={`z-50 transition-colors lg:hidden ${activeColor}`}
-        onClick={() => setMenuOpen((open) => !open)}
-        aria-expanded={menuOpen ? "true" : "false"}
-        aria-controls="mobile-navigation-menu"
-        aria-label="Toggle navigation menu"
-      >
-        {menuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
+                        <div id="dd-services" className="dd-panel">
+                          <div className="grid grid-cols-[1.15fr_0.85fr] gap-3">
+                            <div className="space-y-0.5">
+                              {services.map((svc, idx) => {
+                                const isActive = activeServiceIdx === idx;
+                                return (
+                                  <Link
+                                    key={svc.title}
+                                    href="/#services"
+                                    onMouseEnter={() => setActiveServiceIdx(idx)}
+                                    onFocus={() => setActiveServiceIdx(idx)}
+                                    onClick={() => setServicesOpen(false)}
+                                    className={`dd-row ${isActive ? "is-active" : ""}`}
+                                  >
+                                    <span className="font-mono text-[11px] text-[#6e6a63]">
+                                      {String(idx + 1).padStart(2, "0")}
+                                    </span>
+                                    <div>
+                                      <p className="text-[14px] font-semibold tracking-[-0.02em] text-[#0e0e0e]">
+                                        {svc.title}
+                                      </p>
+                                      <p className="text-[12px] leading-snug text-[#6e6a63] line-clamp-2 mt-0.5">
+                                        {svc.description}
+                                      </p>
+                                    </div>
+                                    <span className="dd-row-ar" aria-hidden="true">
+                                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-3.5 h-3.5">
+                                        <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+                                      </svg>
+                                    </span>
+                                  </Link>
+                                );
+                              })}
+                            </div>
 
-      {menuOpen ? (
-        <>
-          <button
-            type="button"
-            aria-label="Close navigation menu"
-            onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 bg-black/20 backdrop-blur-[2px] lg:hidden"
-          />
+                            <div className="flex flex-col justify-between gap-3">
+                              <div className="relative flex-1 min-h-[210px] rounded-2xl overflow-hidden bg-[#ece9e3] border border-[#0e0e0e]/10">
+                                {servicePreviews.map((src, idx) => (
+                                  <img
+                                    key={src}
+                                    src={src}
+                                    alt={services[idx]?.title || "Service preview"}
+                                    className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                      activeServiceIdx === idx
+                                        ? "opacity-100 scale-100"
+                                        : "opacity-0 scale-105"
+                                    }`}
+                                  />
+                                ))}
+                              </div>
 
-          <div
-            id="mobile-navigation-menu"
-            className="fixed inset-x-4 top-20 z-50 max-h-[calc(100svh-6.5rem)] overflow-y-auto rounded-3xl border border-[#225424]/15 bg-[#faecd2] p-5 text-sm text-[#225424] shadow-2xl lg:hidden sm:inset-x-auto sm:right-4 sm:w-[22rem]"
-          >
-            <div className="flex flex-col gap-2">
-              {navigation.map(({ id, label }) => (
-                <Link
-                  key={id}
-                  href={`#${id}`}
-                  onClick={() => setMenuOpen(false)}
-                  className={`rounded-2xl px-3 py-2 transition-colors ${
-                    activeSection === id ? "bg-white/50 font-semibold text-[#225424]" : "text-[#225424]"
-                  }`}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
+                              <div className="flex items-center justify-between gap-2 pt-1 ash-editorial !bg-transparent">
+                                <Link
+                                  href="/#services"
+                                  onClick={() => setServicesOpen(false)}
+                                  className="text-xs font-semibold text-[#165036] underline underline-offset-4 decoration-[#165036]/40 hover:decoration-[#165036]"
+                                >
+                                  All services
+                                </Link>
+                                <Link
+                                  href="/contact"
+                                  onClick={() => setServicesOpen(false)}
+                                  className="btn-pill acc !py-[4px] !pl-3.5 !pr-[4px] !text-xs"
+                                >
+                                  <span>Start a project</span>
+                                  <ArrowCircle className="bg-[#fed78a] text-[#165036] !w-[26px] !h-[26px]" />
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                }
 
+                const href = getHref(id);
+                const isCurrent =
+                  (id === "work" && pathname === "/works") ||
+                  (id === "about" && pathname === "/about") ||
+                  (id === "contact" && pathname === "/contact") ||
+                  (isHome && activeId === id);
+
+                return (
+                  <li key={id}>
+                    <Link
+                      href={href}
+                      aria-current={isCurrent ? "page" : undefined}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2 ash-editorial !bg-transparent">
             <Link
-              href="/pdf/Sangeeth_Santhosh_SA_Resume.pdf"
-              download
-              onClick={() => setMenuOpen(false)}
-              className="mt-4 block rounded-full border border-[#225424]/20 px-4 py-3 text-center font-medium transition-transform duration-200 hover:scale-[1.02]"
+              href="/contact"
+              className="btn-pill btn-pill-desktop acc hidden lg:inline-flex !py-[5px] !pl-4 !pr-[5px] !text-[13.5px] whitespace-nowrap"
             >
-              Resume
+              <span>Start a project</span>
+              <ArrowCircle className="bg-[#fed78a] text-[#165036] !w-[30px] !h-[30px]" />
             </Link>
+
+            <button
+              type="button"
+              popoverTarget="mobile-site-menu"
+              popoverTargetAction="toggle"
+              aria-controls="mobile-site-menu"
+              className="lg:hidden inline-flex items-center gap-2 rounded-full bg-[#faecd2c2] px-4 py-2 text-sm font-medium text-[#165036] border border-[#16503624] backdrop-blur-md cursor-pointer"
+            >
+              <span>Menu</span>
+            </button>
+
+            <ul
+              id="mobile-site-menu"
+              popover="auto"
+              className="lg:hidden fixed inset-auto top-18 right-4 w-[min(85dvw,20rem)] max-h-[calc(100dvh-6rem)] overflow-auto rounded-2xl border border-[#16503624] bg-[#f9f5ed] p-3 text-[#0f2419] shadow-2xl"
+            >
+              {navigation.map(({ id, label }) => (
+                <li key={id}>
+                  <Link
+                    href={getHref(id)}
+                    onClick={() => {
+                      const el = document.getElementById("mobile-site-menu") as (HTMLElement & { hidePopover?: () => void }) | null;
+                      el?.hidePopover?.();
+                    }}
+                    className="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#0f2419] hover:bg-[#faecd2]"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+              <li className="mt-2 pt-2 border-t border-[#16503624]">
+                <Link
+                  href="/contact"
+                  className="btn-pill acc w-full justify-between !py-1.5 !pl-4 !pr-1.5 !text-sm"
+                >
+                  <span>Start a project</span>
+                  <ArrowCircle className="bg-[#fed78a] text-[#165036]" />
+                </Link>
+              </li>
+            </ul>
           </div>
-        </>
-      ) : null}
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

@@ -171,8 +171,18 @@ export default function PhoneHomeScreen({
   const [page, setPage] = useState(0);
   const swipeStart = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const suppressSwipeClick = useRef(false);
-  const apps = ALL_PROJECT_APPS.filter((app) => !["contact", "github", "gallery"].includes(app.id));
-  const pages = [apps.slice(0, 8), apps.slice(8)];
+  const SELECTED_APP_IDS = new Set([
+    "gistify",
+    "rewind",
+    "aura",
+    "chronicle",
+    "dayform",
+    "vault",
+    "edusense",
+    "email",
+  ]);
+  const apps = ALL_PROJECT_APPS.filter((app) => SELECTED_APP_IDS.has(app.id));
+  const pages = [apps];
   const dock = ALL_PROJECT_APPS.filter((app) => ["contact", "rewind", "gallery", "github"].includes(app.id));
 
   const renderIcon = (app: AppIconItem, inDock = false) => {
@@ -235,20 +245,13 @@ export default function PhoneHomeScreen({
       }}
     >
       <div className="ios-home-widget">
-        <div className="ios-widget-heading"><Layers size={15} /><span>PROJECT LIBRARY</span></div>
-        <p>Made to explore.</p>
-        <span>12 projects. A little of everything.</span>
+        <div className="ios-widget-heading"><Layers size={15} /><span>SELECTED WORK</span></div>
+        <p>Handpicked builds.</p>
+        <span>7 flagship projects across web, mobile &amp; AI.</span>
         <button onClick={onOpenCarousel}>View project photos <ChevronRight size={14} /></button>
       </div>
       <div className="ios-home-pages" key={page}>
-        <div className="ios-icon-grid">{pages[page].map((app) => renderIcon(app))}</div>
-      </div>
-      <div className="ios-page-controls">
-        <button onClick={() => setPage(0)} aria-label="Previous app page" disabled={page === 0}><ChevronLeft size={16} /></button>
-        <div className="ios-page-dots" aria-label={`App page ${page + 1} of 2`}>
-          {[0, 1].map((i) => <button key={i} aria-label={`Go to app page ${i + 1}`} aria-current={i === page ? "page" : undefined} onClick={() => setPage(i)}><span className={page === i ? "active" : ""} /></button>)}
-        </div>
-        <button onClick={() => setPage(1)} aria-label="Next app page" disabled={page === 1}><ChevronRight size={16} /></button>
+        <div className="ios-icon-grid">{pages[0].map((app) => renderIcon(app))}</div>
       </div>
       <button className="ios-library-search" onClick={onOpenCarousel}><Search size={12} /> Explore projects</button>
       <div className="ios-dock">{dock.map((app) => renderIcon(app, true))}</div>

@@ -177,7 +177,7 @@ export default function Project(): React.ReactElement {
   }, []);
 
   // Interactive Functioning Phone OS States
-  const [phoneMode, setPhoneMode] = useState<"os" | "carousel">("os");
+  const [phoneMode, setPhoneMode] = useState<"os" | "carousel">("carousel");
   const [activeApp, setActiveApp] = useState<string | null>(null);
   const [isLocked, setIsLocked] = useState<boolean>(false);
   const [volumeLevel, setVolumeLevel] = useState<number>(75);
@@ -1268,20 +1268,6 @@ export default function Project(): React.ReactElement {
             <button
               onClick={() => {
                 playHapticClick();
-                setPhoneMode("os");
-              }}
-              className={`py-1.5 px-3 sm:py-2 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
-                phoneMode === "os"
-                  ? "bg-[#faecd2] text-[#225424] shadow-md scale-102"
-                  : "text-white/70 hover:text-white"
-              }`}
-            >
-              <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              <span>Interactive Phone OS</span>
-            </button>
-            <button
-              onClick={() => {
-                playHapticClick();
                 setPhoneMode("carousel");
               }}
               className={`py-1.5 px-3 sm:py-2 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
@@ -1292,6 +1278,20 @@ export default function Project(): React.ReactElement {
             >
               <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span>Project Gallery ({PROJECTS.length})</span>
+            </button>
+            <button
+              onClick={() => {
+                playHapticClick();
+                setPhoneMode("os");
+              }}
+              className={`py-1.5 px-3 sm:py-2 sm:px-5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
+                phoneMode === "os"
+                  ? "bg-[#faecd2] text-[#225424] shadow-md scale-102"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span>Interactive Phone OS</span>
             </button>
           </div>
         </div>

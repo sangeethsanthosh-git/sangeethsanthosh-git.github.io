@@ -1,24 +1,21 @@
 import dynamic from "next/dynamic";
 import About from "@/components/About";
-import Education from "@/components/Education";
+import ClosingSection from "@/components/ClosingSection";
 import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
-import Services from "@/components/Services";
+import ResumeSection from "@/components/ResumeSection";
+import ServicesSection from "@/components/ServicesSection";
 
 const Skills = dynamic(() => import("@/components/Skills"), {
-  loading: () => <SectionFallback id="skills" className="bg-[#faecd2] text-[#225424]" label="Loading skills..." />,
+  loading: () => <SectionFallback id="skills" className="bg-[#f4f2ee] text-[#0e0e0e]" label="Loading skills..." />,
 });
 
 const Project = dynamic(() => import("@/components/Project"), {
   loading: () => (
     <SectionFallback id="project" className="bg-black text-white" label="Loading projects..." />
   ),
-});
-
-const Work = dynamic(() => import("@/components/Work"), {
-  loading: () => <SectionFallback id="work" className="bg-[#2a2a2a] text-white" label="Loading work..." />,
 });
 
 function SectionFallback({
@@ -44,14 +41,20 @@ export default function Home() {
       <main id="main-content" className="relative min-h-screen">
         <HeroSection />
         <About />
-        <Education />
+        <div id="education" className="ash-editorial">
+          <ResumeSection />
+        </div>
         <Skills />
         <Project />
-        <Services />
         <Experience />
-        <Work />
+        <div id="work" className="ash-editorial">
+          <ServicesSection />
+          <ClosingSection />
+        </div>
       </main>
-      <Footer />
+      <div className="ash-editorial">
+        <Footer />
+      </div>
     </>
   );
 }

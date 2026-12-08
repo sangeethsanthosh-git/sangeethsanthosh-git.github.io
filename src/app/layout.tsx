@@ -1,11 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Inter, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
 
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const splineMono = Spline_Sans_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -119,7 +131,7 @@ export default function RootLayout({
       <head>
         <JsonLd />
       </head>
-      <body className={`${geist.variable} antialiased bg-black text-white selection:bg-[#fed78a] selection:text-[#165036]`}>
+      <body className={`${geist.variable} ${inter.variable} ${splineMono.variable} antialiased bg-[#2a2a2a] text-white selection:bg-[#fed78a] selection:text-[#165036]`}>
         {children}
       </body>
     </html>
