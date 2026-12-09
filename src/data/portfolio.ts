@@ -297,20 +297,10 @@ export const projects: ProjectItem[] = [
     title: "AeroSense Mactrons",
     description:
       "Sensor telemetry exploration and predictive modeling workflows built in Python and Jupyter Notebook.",
-    backdropDesktop: "/images/service2.webp",
-    preview: "/images/service2.webp",
+    backdropDesktop: "/images/aerosense.webp",
+    preview: "/images/aerosense.webp",
     github: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
     live: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
-    status: "completed",
-  },
-  {
-    title: "ICT Analytics",
-    description:
-      "Exploratory data analysis and machine learning experiments packaged as interactive Jupyter Notebooks.",
-    backdropDesktop: "/images/service1.webp",
-    preview: "/images/service1.webp",
-    github: "https://github.com/sangeethsanthosh-git/ICT",
-    live: "https://github.com/sangeethsanthosh-git/ICT",
     status: "completed",
   },
   {
@@ -321,16 +311,6 @@ export const projects: ProjectItem[] = [
     preview: "/images/profile-readme.webp",
     github: "https://github.com/sangeethsanthosh-git/sangeethsanthosh-git",
     live: "https://github.com/sangeethsanthosh-git/sangeethsanthosh-git",
-    status: "completed",
-  },
-  {
-    title: "Demo Sandbox",
-    description:
-      "Experimental GitHub repository for testing workflows, prototypes, and quick web concepts.",
-    backdropDesktop: "/images/service4.webp",
-    preview: "/images/service4.webp",
-    github: "https://github.com/sangeethsanthosh-git/demo",
-    live: "https://github.com/sangeethsanthosh-git/demo",
     status: "completed",
   },
 ];
