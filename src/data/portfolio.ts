@@ -248,7 +248,7 @@ export const projects: ProjectItem[] = [
     backdropDesktop: "/images/pcod-detection.webp",
     preview: "/images/pcod-detection.webp",
     github: "https://github.com/sangeethsanthosh-git/PCOD-Detection-System",
-    live: "https://github.com/sangeethsanthosh-git/PCOD-Detection-System",
+    live: "https://pcod-detection-system.onrender.com",
     status: "completed",
   },
   {
@@ -300,7 +300,7 @@ export const projects: ProjectItem[] = [
     backdropDesktop: "/images/aerosense.webp",
     preview: "/images/aerosense.webp",
     github: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
-    live: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
+    live: "https://aerosense.onrender.com",
     status: "completed",
   },
   {

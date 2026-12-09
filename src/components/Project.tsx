@@ -138,7 +138,7 @@ const PROJECTS: ProjectData[] = [
     desc: "Django-based PCOS project with separate screening and clinical assessment workflows, model explanations, evaluation charts, and Windows desktop packaging.",
     tags: ["Python", "Django", "Scikit-learn", "Healthcare", "Desktop"],
     github: "https://github.com/sangeethsanthosh-git/PCOD-Detection-System",
-    live: "https://github.com/sangeethsanthosh-git/PCOD-Detection-System",
+    live: "https://pcod-detection-system.onrender.com",
     img: "/images/pcod-detection.jpg",
   },
   {
