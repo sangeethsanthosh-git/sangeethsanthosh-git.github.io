@@ -148,7 +148,7 @@ const PROJECTS: ProjectData[] = [
     desc: "Flask media stylization app using TensorFlow White-box Cartoonization, with image, GIF, and video processing plus output preview and download.",
     tags: ["Python", "TensorFlow", "Flask", "OpenCV", "Computer Vision"],
     github: "https://github.com/sangeethsanthosh-git/Cartoonizer",
-    live: "https://github.com/sangeethsanthosh-git/Cartoonizer",
+    live: "https://cartoonizer-8utd.onrender.com",
     img: "/images/cartoon.jpg",
   },
   {

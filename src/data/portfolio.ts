@@ -258,7 +258,7 @@ export const projects: ProjectItem[] = [
     backdropDesktop: "/images/cartoon.webp",
     preview: "/images/cartoon.webp",
     github: "https://github.com/sangeethsanthosh-git/Cartoonizer",
-    live: "https://github.com/sangeethsanthosh-git/Cartoonizer",
+    live: "https://cartoonizer-8utd.onrender.com",
     status: "completed",
   },
   {
