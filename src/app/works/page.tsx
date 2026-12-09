@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Github, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, Github, Heart, LayoutGrid, List } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClosingSection from "@/components/ClosingSection";
@@ -37,9 +37,7 @@ const categoryMap: Record<string, { category: Exclude<FilterKey, "All">; stack: 
   "Portfolio Website": { category: "Web", stack: "Next.js · TypeScript · Tailwind", year: "2026" },
   "Finley Keycoders": { category: "Web", stack: "JavaScript · Expense Splitter", year: "2025" },
   "AeroSense Mactrons": { category: "AI & ML", stack: "Python · Jupyter Notebook", year: "2026" },
-  "ICT Analytics": { category: "AI & ML", stack: "Python · Jupyter Notebook", year: "2026" },
   "GitHub Profile README": { category: "Web", stack: "Markdown · GitHub Profile", year: "2026" },
-  "Demo Sandbox": { category: "Web", stack: "GitHub · Sandbox", year: "2026" },
 };
 
 const staggerClasses = [
@@ -52,6 +50,28 @@ const staggerClasses = [
 export default function WorksPage() {
   const [filter, setFilter] = useState<FilterKey>("All");
   const [view, setView] = useState<"grid" | "index">("grid");
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("portfolio_liked_works");
+      if (saved) setLiked(JSON.parse(saved));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleLike = (title: string) => {
+    setLiked((prev) => {
+      const next = { ...prev, [title]: !prev[title] };
+      try {
+        localStorage.setItem("portfolio_liked_works", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const enriched: EnrichedProject[] = useMemo(
     () =>
@@ -231,6 +251,19 @@ export default function WorksPage() {
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => toggleLike(project.title)}
+                            aria-label={liked[project.title] ? `Unlike ${project.title}` : `Like ${project.title}`}
+                            aria-pressed={Boolean(liked[project.title])}
+                            className={`h-9 w-9 rounded-full backdrop-blur-md border flex items-center justify-center transition-all cursor-pointer ${
+                              liked[project.title]
+                                ? "bg-[#ff4d6d]/20 border-[#ff4d6d]/60 text-[#ff4d6d] scale-105"
+                                : "bg-white/15 border-white/25 text-white hover:bg-white hover:text-[#0e0e0e]"
+                            }`}
+                          >
+                            <Heart className={`w-4 h-4 ${liked[project.title] ? "fill-current" : ""}`} />
+                          </button>
                           {project.github && (
                             <a
                               href={project.github}
@@ -284,6 +317,19 @@ export default function WorksPage() {
                     <span className="mono text-xs text-[#6e6a63]">{project.category}</span>
                     <span className="mono text-xs text-[#6e6a63]">{project.year}</span>
                     <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleLike(project.title)}
+                        aria-label={liked[project.title] ? `Unlike ${project.title}` : `Like ${project.title}`}
+                        aria-pressed={Boolean(liked[project.title])}
+                        className={`h-7 w-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                          liked[project.title]
+                            ? "bg-[#ff4d6d]/15 border-[#ff4d6d]/40 text-[#ff4d6d]"
+                            : "bg-white border-[#0e0e0e]/15 text-[#6e6a63] hover:text-[#0e0e0e]"
+                        }`}
+                      >
+                        <Heart className={`w-3.5 h-3.5 ${liked[project.title] ? "fill-current" : ""}`} />
+                      </button>
                       {project.github && (
                         <a
                           href={project.github}

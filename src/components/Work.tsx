@@ -1,13 +1,35 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { motion } from "framer-motion";
 import { work } from "@/data/portfolio";
 
 export default function Work() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("portfolio_liked_work_themes");
+      if (saved) setLiked(JSON.parse(saved));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleLike = (title: string) => {
+    setLiked((prev) => {
+      const next = { ...prev, [title]: !prev[title] };
+      try {
+        localStorage.setItem("portfolio_liked_work_themes", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const scroll = (direction: "left" | "right") => {
     if (!scrollRef.current) {
@@ -78,9 +100,24 @@ export default function Work() {
                 />
 
                 <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-white/80 sm:text-xs sm:tracking-[0.35em]">
-                    {item.subtitle}
-                  </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-[10px] uppercase tracking-[0.24em] text-white/80 sm:text-xs sm:tracking-[0.35em]">
+                      {item.subtitle}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => toggleLike(item.title)}
+                      aria-label={liked[item.title] ? `Unlike ${item.title}` : `Like ${item.title}`}
+                      aria-pressed={Boolean(liked[item.title])}
+                      className={`h-9 w-9 shrink-0 rounded-full backdrop-blur-md border flex items-center justify-center transition-all cursor-pointer ${
+                        liked[item.title]
+                          ? "bg-[#ff4d6d]/20 border-[#ff4d6d]/60 text-[#ff4d6d] scale-105"
+                          : "bg-white/15 border-white/25 text-white hover:bg-white hover:text-black"
+                      }`}
+                    >
+                      <Heart className={`h-4 w-4 ${liked[item.title] ? "fill-current" : ""}`} />
+                    </button>
+                  </div>
 
                   <div>
                     <h3 className="text-2xl font-medium text-white sm:text-3xl">{item.title}</h3>
