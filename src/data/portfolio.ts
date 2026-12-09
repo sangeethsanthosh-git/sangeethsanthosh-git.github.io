@@ -248,7 +248,7 @@ export const projects: ProjectItem[] = [
     backdropDesktop: "/images/pcod-detection.webp",
     preview: "/images/pcod-detection.webp",
     github: "https://github.com/sangeethsanthosh-git/PCOD-Detection-System",
-    live: "https://pcod-detection-system.onrender.com",
+    live: "https://pcod-detection-system-t9ew.onrender.com",
     status: "completed",
   },
   {
