@@ -300,7 +300,7 @@ export const projects: ProjectItem[] = [
     backdropDesktop: "/images/aerosense.webp",
     preview: "/images/aerosense.webp",
     github: "https://github.com/sangeethsanthosh-git/AEROSENSE-MACTRONS",
-    live: "https://aerosense.onrender.com",
+    live: "https://aerosense-mactrons.onrender.com",
     status: "completed",
   },
   {
