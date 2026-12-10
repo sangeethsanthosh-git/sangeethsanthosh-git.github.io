@@ -1,18 +1,22 @@
 import { ArrowCircle } from "./ArrowCircle";
 import { education } from "@/data/portfolio";
+import { Reveal } from "./MotionSystem";
 
 export default function ResumeSection() {
   return (
     <section id="resume" className="cv bg-[#165036] text-[#faecd2] border-t border-[#faecd2]/15">
       <div className="wrap">
-        <div className="shead rv">
-          <h2 className="h2 text-[#faecd2]">My résumé</h2>
-          <p className="lead text-[#faecd2]/85">
-            Education, freelance engineering experience, and the core tools I ship with.
-          </p>
-        </div>
+        <Reveal>
+          <div className="shead">
+            <h2 className="h2 text-[#faecd2]">My résumé</h2>
+            <p className="lead text-[#faecd2]/85">
+              Education, freelance engineering experience, and the core tools I ship with.
+            </p>
+          </div>
+        </Reveal>
 
-        <div className="cv-in rv">
+        <Reveal delayMs={80}>
+          <div className="cv-in">
           <div className="rounded-[20px] bg-[#2a2a2a] text-[#f9f5ed] p-6 sm:p-8 flex flex-col justify-between gap-8 border border-[#faecd2]/15">
             <div className="space-y-4">
               <p className="mono text-[#fed78a]/90">Sangeeth Santhosh</p>
@@ -73,6 +77,7 @@ export default function ResumeSection() {
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

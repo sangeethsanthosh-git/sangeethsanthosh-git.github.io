@@ -1,11 +1,13 @@
 import { ArrowCircle } from "./ArrowCircle";
 import { socials } from "@/data/portfolio";
+import { Reveal } from "./MotionSystem";
 
 export default function ClosingSection() {
   return (
     <section id="contact" className="closing bg-[#faecd2] border-t border-[#165036]/15">
       <div className="wrap">
-        <div className="rv rounded-[20px] bg-[#2a2a2a] text-[#f9f5ed] p-7 sm:p-12 lg:p-14 min-h-[380px] lg:min-h-[480px] flex flex-col justify-between gap-10 border border-[#faecd2]/15">
+        <Reveal>
+          <div className="rounded-[20px] bg-[#2a2a2a] text-[#f9f5ed] p-7 sm:p-12 lg:p-14 min-h-[380px] lg:min-h-[480px] flex flex-col justify-between gap-10 border border-[#faecd2]/15">
           <h2 className="h2 max-w-[16ch] text-[#f9f5ed]">
             Your next website starts with{" "}
             <span className="text-[#fed78a]">one short email.</span>
@@ -25,7 +27,8 @@ export default function ClosingSection() {
               <span className="mono text-[#fed78a]/85">sangeethsanthoshsaa@gmail.com</span>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

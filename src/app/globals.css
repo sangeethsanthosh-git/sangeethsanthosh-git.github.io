@@ -30,11 +30,6 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 body {
@@ -71,12 +66,8 @@ body {
   }
 }
 
-/* Off-screen performance containment for silky-smooth scrolling on phones */
-#skills,
-#project,
-#services,
-#work,
-#education {
+/* Off-screen performance containment for heavy interactive phone showcase */
+#project {
   content-visibility: auto;
   contain-intrinsic-size: 1px 700px;
 }
@@ -262,8 +253,12 @@ img {
   font-size: 14px;
   font-weight: 550;
   letter-spacing: -0.01em;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.16s var(--ease);
   cursor: pointer;
+}
+
+.ash-editorial .btn-pill:active {
+  transform: scale(0.97);
 }
 
 @media (max-width: 1023px) {
@@ -677,11 +672,18 @@ a {
 /* Skills Editorial Statement & Pills */
 .ash-editorial .stmt {
   font-weight: 600;
-  font-size: clamp(2.6rem, 1rem + 5.6vw, 7.6rem);
-  line-height: 0.92;
-  letter-spacing: -0.066em;
+  font-size: clamp(2.4rem, 1rem + 5.6vw, 7.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.058em;
   max-width: 17ch;
   text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .ash-editorial .stmt {
+    line-height: 0.94;
+    letter-spacing: -0.066em;
+  }
 }
 
 .ash-editorial .plats {
@@ -729,24 +731,145 @@ a {
   transform: translateY(-2px);
 }
 
-/* Scroll-driven reveal animations */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes ash-reveal-up {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+/* Scroll-driven reveal animations & adaptive performance system */
+.mw-reveal {
+  opacity: 1;
+  transform: none;
+}
 
-    .ash-editorial .rv {
-      animation: ash-reveal-up auto cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mw-reveal-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, var(--reveal-y, 20px), 0);
     }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* Keep server rendered content visible until the client motion system is ready. */
+  html[data-motion="full"] .mw-reveal[data-reveal="hidden"],
+  html[data-motion="lite"] .mw-reveal[data-reveal="hidden"] {
+    opacity: 0;
+  }
+
+  html[data-motion="full"] .mw-reveal.is-visible,
+  html[data-motion="lite"] .mw-reveal.is-visible {
+    animation: mw-reveal-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+  }
+
+  html[data-motion="lite"] .mw-reveal.is-visible {
+    animation-duration: 0.3s;
+    animation-delay: 0ms;
+  }
+}
+
+/* Disable expensive backdrop-filter blur on low-end / lite devices */
+html[data-motion="lite"] .ash-hd-nav,
+html[data-motion="lite"] .ash-hd a,
+html[data-motion="lite"] .ash-hd button {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: #faecd2eb;
+}
+
+/* Gate hover-only lifts behind (hover: hover) so touchscreens never get sticky hover */
+@media (hover: none) {
+  .ash-editorial .plat-pill:hover {
+    transform: none;
+  }
+}
+
+/* Skills Editorial Headline & Staggered Badges Animation */
+.ash-editorial .stmt-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ash-editorial .stmt-line {
+  display: block;
+}
+
+.ash-editorial .plat-pill img {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ash-editorial .plat-pill:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: var(--line-2);
+    box-shadow: 0 10px 24px -10px rgba(15, 36, 25, 0.14);
+  }
+
+  .ash-editorial .plat-pill:hover img {
+    transform: translate3d(0, -1px, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes skills-line-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 42px, 0);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes skills-muted-color {
+    from {
+      color: var(--ink);
+    }
+    to {
+      color: #4a6b58;
+    }
+  }
+
+  @keyframes skills-pill-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  html:not([data-motion="reduced"]) .skills-animating[data-shown="false"] .stmt-line,
+  html:not([data-motion="reduced"]) .skills-animating[data-shown="false"] .plat-pill {
+    opacity: 0;
+  }
+
+  html:not([data-motion="reduced"]) .skills-animating[data-shown="true"] .stmt-line {
+    animation: skills-line-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--line-delay, 0ms) both;
+  }
+
+  html:not([data-motion="reduced"]) .skills-animating[data-shown="true"] .stmt-muted {
+    animation:
+      skills-line-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--line-delay, 0ms) both,
+      skills-muted-color 1s ease 0.3s both;
+  }
+
+  html:not([data-motion="reduced"]) .skills-animating[data-shown="true"] .plat-pill {
+    animation: skills-pill-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) var(--pill-delay, 340ms) both;
+  }
+
+  html[data-motion="lite"] .skills-animating[data-shown="true"] .stmt-line {
+    animation-duration: 0.35s;
+    animation-delay: 0ms;
+  }
+
+  html[data-motion="lite"] .skills-animating[data-shown="true"] .plat-pill {
+    animation-duration: 0.3s;
+    animation-delay: calc(var(--i, 0) * 18ms);
   }
 }

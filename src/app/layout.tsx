@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Inter, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
+import { MotionSystemInit } from "@/components/MotionSystem";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -132,6 +133,7 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body className={`${geist.variable} ${inter.variable} ${splineMono.variable} antialiased bg-[#2a2a2a] text-white selection:bg-[#fed78a] selection:text-[#165036]`}>
+        <MotionSystemInit />
         {children}
       </body>
     </html>

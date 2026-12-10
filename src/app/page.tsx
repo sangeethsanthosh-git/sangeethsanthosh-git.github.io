@@ -7,10 +7,7 @@ import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
 import ResumeSection from "@/components/ResumeSection";
 import ServicesSection from "@/components/ServicesSection";
-
-const Skills = dynamic(() => import("@/components/Skills"), {
-  loading: () => <SectionFallback id="skills" className="bg-[#f4f2ee] text-[#0e0e0e]" label="Loading skills..." />,
-});
+import Skills from "@/components/Skills";
 
 const Project = dynamic(() => import("@/components/Project"), {
   loading: () => (

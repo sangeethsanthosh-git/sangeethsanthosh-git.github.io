@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8"/><feColorMatrix values=".35 0 0 0 .3 .35 0 0 0 .3 .35 0 0 0 .3 0 0 0 .18 0"/></filter>
+    <clipPath id="paper"><rect x="18" y="18" width="444" height="564"/></clipPath>
+  </defs>
+  <g clip-path="url(#paper)">
+    <path fill="#f5e8ce" d="M18 18h444v564H18z"/>
+    <text x="46" y="58" fill="#18565a" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">DIGITAL CRAFT / 01</text>
+    <text x="46" y="111" fill="#d64f69" font-family="Georgia,serif" font-size="43" font-weight="700">Websites</text>
+    <text x="46" y="150" fill="#d64f69" font-family="Georgia,serif" font-size="43" font-weight="700">with a pulse.</text>
+    <text x="365" y="58" fill="#18565a" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">DESIGN</text>
+    <text x="365" y="75" fill="#18565a" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">BUILD</text>
+    <text x="365" y="92" fill="#18565a" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LAUNCH</text>
+    <path d="M62 222 335 177l76 249-270 58z" fill="#e65a76" opacity=".82"/>
+    <path d="m94 251 252-42 44 178-253 43z" fill="#147e80" opacity=".9"/>
+    <path d="m126 282 196-33 31 126-198 34z" fill="#f0a52f"/>
+    <path d="m157 310 72-12-12 14 11 14-73 12 12-14zm105-18 44-8v10l-44 8zm-5 23 62-11v10l-62 11z" fill="#183e61"/>
+    <path d="M198 393c22-28 39-36 57-34 20 2 29 24 48 19 15-4 21-17 36-21" stroke="#f5e8ce" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+    <circle cx="344" cy="223" r="27" fill="#f0a52f"/><circle cx="344" cy="223" r="8" fill="#d64f69"/>
+    <path d="m61 476 344-59 13 47-345 60z" fill="#183e61" opacity=".92"/>
+    <text x="47" y="553" fill="#18565a" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">THOUGHTFUL FROM PIXEL TO PAGE</text>
+    <path filter="url(#grain)" opacity=".17" d="M18 18h444v564H18z"/>
+  </g>
+  <path stroke="#173d46" stroke-opacity=".28" stroke-width="2" d="M19 19h442v562H19z"/>
+</svg>

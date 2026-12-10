@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+  <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="17"/><feColorMatrix values=".35 0 0 0 .3 .35 0 0 0 .3 .35 0 0 0 .3 0 0 0 .18 0"/></filter><clipPath id="paper"><rect x="18" y="18" width="444" height="564"/></clipPath></defs>
+  <g clip-path="url(#paper)">
+    <path fill="#f5e8cf" d="M18 18h444v564H18z"/>
+    <text x="46" y="58" fill="#194b71" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">LIGHTER, FASTER, READY / 05</text>
+    <text x="44" y="125" fill="#194b71" font-family="Georgia,serif" font-size="51" font-weight="700">Make every</text><text x="44" y="173" fill="#194b71" font-family="Georgia,serif" font-size="51" font-weight="700">second count.</text>
+    <path d="M42 346c32-112 99-167 198-167s166 55 198 167" stroke="#eaa033" stroke-width="49" stroke-linecap="round"/><path d="M60 351c30-91 90-136 180-136s150 45 180 136" stroke="#db5366" stroke-width="31" stroke-linecap="round"/><path d="M84 354c26-67 78-100 156-100s130 33 156 100" stroke="#16827e" stroke-width="24" stroke-linecap="round"/>
+    <path d="M240 350 347 271" stroke="#233e76" stroke-width="14" stroke-linecap="round"/><circle cx="240" cy="350" r="26" fill="#233e76"/><circle cx="240" cy="350" r="11" fill="#f5e8cf"/>
+    <path d="M83 405h314" stroke="#194b71" stroke-width="3"/><path d="M106 397v16m67-16v16m67-16v16m67-16v16m67-16v16" stroke="#194b71" stroke-width="3"/>
+    <text x="44" y="485" fill="#194b71" font-family="Georgia,serif" font-size="30" font-weight="700">Less waiting.</text><text x="44" y="520" fill="#194b71" font-family="Georgia,serif" font-size="30" font-weight="700">More doing.</text>
+    <text x="46" y="557" fill="#db5366" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">PERFORMANCE IS A FEELING</text>
+    <path filter="url(#grain)" opacity=".17" d="M18 18h444v564H18z"/>
+  </g><path stroke="#173d46" stroke-opacity=".28" stroke-width="2" d="M19 19h442v562H19z"/>
+</svg>

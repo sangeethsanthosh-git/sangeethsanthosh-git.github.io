@@ -1,16 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowCircle } from "./ArrowCircle";
 import { services, socials } from "@/data/portfolio";
+import { Reveal } from "./MotionSystem";
 
-const previewImages = [
-  "/images/service2.webp",
-  "/images/service1.webp",
-  "/images/portfolio.webp",
-  "/images/service3.webp",
-  "/images/service4.webp",
+const serviceArtwork = [
+  "/images/services/web-development.svg",
+  "/images/services/ui-design.svg",
+  "/images/services/seo.svg",
+  "/images/services/branding.svg",
+  "/images/services/performance.svg",
 ];
+
+function ServiceVisual({ index }: { index: number }) {
+  return (
+    <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+      {serviceArtwork.map((src, artworkIndex) => (
+        <Image
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          width={480}
+          height={600}
+          sizes="(min-width: 1024px) 28vw, 80vw"
+          className={`absolute h-full w-full object-contain transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+            index === artworkIndex ? "scale-100 opacity-100" : "scale-[0.97] opacity-0"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function ServicesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,22 +41,25 @@ export default function ServicesSection() {
   return (
     <section id="services" className="svc bg-[#165036] text-[#faecd2]">
       <div className="wrap">
-        <div className="shead rv">
-          <h2 className="h2 text-[#faecd2]">Five things I do well</h2>
-          <div className="space-y-3 lg:text-right">
-            <p className="lead text-[#faecd2]/85">
-              One person from the first call to launch day and after: design, build and support.
-            </p>
-            <a
-              href={socials.emailHref}
-              className="inline-block text-sm font-medium text-[#fed78a] underline underline-offset-4 decoration-[#fed78a]/50 hover:decoration-[#fed78a]"
-            >
-              Discuss a project
-            </a>
+        <Reveal>
+          <div className="shead">
+            <h2 className="h2 text-[#faecd2]">Five things I do well</h2>
+            <div className="space-y-3 lg:text-right">
+              <p className="lead text-[#faecd2]/85">
+                One person from the first call to launch day and after: design, build and support.
+              </p>
+              <a
+                href={socials.emailHref}
+                className="inline-block text-sm font-medium text-[#fed78a] underline underline-offset-4 decoration-[#fed78a]/50 hover:decoration-[#fed78a]"
+              >
+                Discuss a project
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="ix-wrap rv">
+        <Reveal delayMs={80}>
+          <div className="ix-wrap">
           <div className="ix">
             {services.map((service, index) => {
               const num = String(index + 1).padStart(2, "0");
@@ -68,27 +94,31 @@ export default function ServicesSection() {
             })}
           </div>
 
-          <div className="dock hidden lg:block border-[#faecd2]/20 !bg-[#2a2a2a]">
-            {previewImages.map((src, index) => (
-              <img
-                key={src}
-                src={src}
-                alt={services[index]?.title || "Service preview"}
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  activeIndex === index ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"
-                }`}
-              />
-            ))}
-            <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-white">
-              <p className="mono text-[11px] text-[#fed78a]">
+          <div className="dock flex flex-col justify-between border-[#faecd2]/20 !bg-[#2a2a2a] p-4 sm:p-5">
+            <div className="flex items-center justify-between">
+              <span className="mono text-[11px] text-[#fed78a]">
                 {String(activeIndex + 1).padStart(2, "0")} / 05
-              </p>
-              <p className="text-lg font-semibold tracking-tight mt-0.5">
+              </span>
+              <span className="mono text-[11px] text-[#faecd2]/60 uppercase">
+                SERVICE
+              </span>
+            </div>
+
+            <div className="flex-1 flex items-center justify-center">
+              <ServiceVisual index={activeIndex} />
+            </div>
+
+            <div className="pt-4 border-t border-[#faecd2]/15">
+              <p className="text-xl font-semibold tracking-tight text-[#faecd2]">
                 {services[activeIndex]?.title}
+              </p>
+              <p className="text-xs text-[#faecd2]/75 mt-1 leading-relaxed">
+                {services[activeIndex]?.description}
               </p>
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

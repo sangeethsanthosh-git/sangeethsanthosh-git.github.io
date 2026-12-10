@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+  <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="2" seed="4"/><feColorMatrix values=".35 0 0 0 .3 .35 0 0 0 .3 .35 0 0 0 .3 0 0 0 .18 0"/></filter><clipPath id="paper"><rect x="18" y="18" width="444" height="564"/></clipPath></defs>
+  <g clip-path="url(#paper)">
+    <path fill="#f3e5cf" d="M18 18h444v564H18z"/>
+    <text x="46" y="58" fill="#6b4985" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3">IDENTITY &amp; ART DIRECTION / 04</text>
+    <text x="44" y="129" fill="#6b4985" font-family="Georgia,serif" font-size="62" font-weight="700">Be</text><text x="44" y="190" fill="#6b4985" font-family="Georgia,serif" font-size="62" font-weight="700">remembered.</text>
+    <path d="M47 227h387v221H47z" fill="#e45873"/><path d="M75 256h332v164H75z" fill="#f3e5cf"/>
+    <path d="M94 388c12-70 45-102 93-102 35 0 57 25 75 51 12-34 36-52 67-52 34 0 54 24 64 72v63H94z" fill="#1c8580" opacity=".94"/>
+    <circle cx="187" cy="316" r="27" fill="#e9a337"/><path d="M160 319c9-38 48-47 65-20l-5 26-58 9z" fill="#6b4985"/><path d="M257 340c17-46 35-65 70-65 22 0 38 11 49 31l-2 18-117 31z" fill="#e9a337" opacity=".9"/>
+    <path d="M81 465h70v56H81z" fill="#1c8580"/><path d="M163 465h70v56h-70z" fill="#e45873"/><path d="M245 465h70v56h-70z" fill="#e9a337"/><path d="M327 465h70v56h-70z" fill="#6b4985"/>
+    <text x="47" y="555" fill="#6b4985" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">A SMALL SYSTEM WITH A BIG VOICE</text>
+    <path filter="url(#grain)" opacity=".17" d="M18 18h444v564H18z"/>
+  </g><path stroke="#173d46" stroke-opacity=".28" stroke-width="2" d="M19 19h442v562H19z"/>
+</svg>
